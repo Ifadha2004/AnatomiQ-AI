@@ -1,0 +1,84 @@
+
+# ==================================================
+# AnatomiQ-AI — Git Ignore
+# ==================================================
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*_backup.ipynb
+
+# Medical datasets and generated manifests
+/data/
+
+# Generated model weights and checkpoints
+/models/
+*.pth
+*.pt
+*.onnx
+*.ckpt
+*.pkl
+*.joblib
+*.safetensors
+*.h5
+
+# Medical imaging formats
+*.dcm
+*.dicom
+*.mha
+*.mhd
+*.nii
+*.nii.gz
+*.nrrd
+
+# Compressed archives
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Generated reports containing medical images
+/reports/figures/
+/reports/outputs/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+.streamlit/secrets.toml
+
+# Logs and temporary files
+*.log
+*.tmp
+*.partial
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+
+# Frontend dependencies and builds
+node_modules/
+.next/
+dist/
+build/
+
+# Coverage
+.coverage
+htmlcov/
