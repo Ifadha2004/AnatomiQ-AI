@@ -6,13 +6,27 @@ import { fileKey, fileKind, formatBytes } from "@/lib/validation/medical-files";
 
 function ImagePreview({ file }: { file: File }) {
   const [url, setUrl] = useState("");
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
   useEffect(() => {
     const objectUrl = URL.createObjectURL(file);
     // Synchronise the external object URL with the component lifecycle.
     const frame = requestAnimationFrame(() => setUrl(objectUrl));
     return () => { cancelAnimationFrame(frame); URL.revokeObjectURL(objectUrl); };
   }, [file]);
-  return url ? <Image src={url} alt="Selected image preview" width={48} height={48} unoptimized className="size-12 rounded-md bg-black object-contain" /> : <FileImage className="size-6 text-muted-foreground" />;
+  if (!url || failedUrl === url) {
+    return (
+      <span className="flex size-12 items-center justify-center rounded-md bg-secondary"
+        role="img" aria-label={failedUrl === url ? "Preview unavailable" : "Loading preview"}
+        title={failedUrl === url ? "Preview unavailable" : "Loading preview"}>
+        <FileImage className="size-6 text-muted-foreground" aria-hidden="true" />
+      </span>
+    );
+  }
+  return (
+    <Image src={url} alt="Selected image preview" width={48} height={48}
+      unoptimized onError={() => setFailedUrl(url)}
+      className="size-12 rounded-md bg-black object-contain" />
+  );
 }
 export function UploadedFileList({ files, disabled, onRemove, onClear }: { files: File[]; disabled: boolean; onRemove: (index: number) => void; onClear: () => void }) {
   if (!files.length) return <p className="text-sm text-muted-foreground">No files selected.</p>;

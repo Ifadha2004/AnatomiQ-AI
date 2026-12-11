@@ -9,6 +9,7 @@ import { useHealth } from "@/hooks/useHealth";
 import { useModelInfo } from "@/hooks/useModelInfo";
 import { useAnalysis } from "@/hooks/useAnalysis";
 import { ApiError } from "@/lib/api/client";
+import { safeValidationReason } from "@/lib/api/validation-feedback";
 import { formatAnatomy } from "@/lib/formatters";
 import { modalitySchema, type Modality } from "@/lib/schemas/system";
 import { fileKey, fileKind, formatBytes, validateFiles } from "@/lib/validation/medical-files";
@@ -20,7 +21,10 @@ import { UploadedFileList } from "./UploadedFileList";
 function errorMessage(error: unknown) {
   if (error instanceof ApiError) {
     if (error.status === 413) return "The server rejected the upload because it is too large.";
-    if (error.status === 400 || error.status === 415 || error.status === 422) return `The server rejected the examination (HTTP ${error.status}). Check the file format, series and selected modality.`;
+    if (error.status === 400 || error.status === 415 || error.status === 422) {
+      return safeValidationReason(error.details) ??
+        `The server rejected the examination (HTTP ${error.status}). Check the file format, series and selected modality.`;
+    }
     if (error.status >= 500) return `The inference server failed (HTTP ${error.status}). Check the backend terminal.`;
     return `The request failed (HTTP ${error.status}).`;
   }
