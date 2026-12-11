@@ -22,6 +22,10 @@ import AppSidebar from "./AppSidebar";
 
 export default function AppHeader() {
     const pathname = usePathname();
+
+    const isExaminationResult =
+    /^\/examination\/[^/]+\/?$/.test(pathname);
+
     const [open, setOpen] = useState(false);
 
     const currentPage = navigation
@@ -71,7 +75,9 @@ export default function AppHeader() {
             <ChevronRight className="hidden size-4 text-muted-foreground sm:block" />
 
             <span className="text-sm font-medium">
-                {currentPage?.title ?? "Workspace"}
+                {isExaminationResult
+                    ? "Examination Results"
+                    : currentPage?.title ?? "Workspace"}
             </span>
         </div>
 
