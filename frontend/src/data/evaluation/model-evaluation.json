@@ -1,0 +1,1182 @@
+{
+  "model_version": "1.0.0",
+  "evaluation_split": "Held-out internal test",
+  "source": "Notebook 07 aggregate exports",
+  "dataset": {
+    "source": "partition_summary.csv; validation_summary.json (matching manifest SHA-256)",
+    "unit": "Stored images/slices, not independent examinations",
+    "grouping": "Patient-aware linked partition groups; grouping proxies and original partitions retained",
+    "distribution": [
+      {
+        "modality": "ct",
+        "label": "abdomen",
+        "count": 299
+      },
+      {
+        "modality": "ct",
+        "label": "abdomen_pelvis",
+        "count": 300
+      },
+      {
+        "modality": "ct",
+        "label": "brain",
+        "count": 489
+      },
+      {
+        "modality": "ct",
+        "label": "thorax",
+        "count": 295
+      },
+      {
+        "modality": "mri",
+        "label": "brain",
+        "count": 691
+      },
+      {
+        "modality": "mri",
+        "label": "lumbar_spine",
+        "count": 1600
+      },
+      {
+        "modality": "mri",
+        "label": "pelvis",
+        "count": 700
+      },
+      {
+        "modality": "xray",
+        "label": "chest",
+        "count": 504
+      },
+      {
+        "modality": "xray",
+        "label": "knee",
+        "count": 988
+      },
+      {
+        "modality": "xray",
+        "label": "wrist",
+        "count": 914
+      }
+    ],
+    "splits": {
+      "train": 4764,
+      "validation": 998,
+      "test": 1018
+    }
+  },
+  "failure_analysis": [
+    {
+      "title": "Image classification errors",
+      "description": "0 of 441 held-out prediction units.",
+      "source": "final_evaluation_summary.json"
+    },
+    {
+      "title": "Metadata classification errors",
+      "description": "2 of 441 held-out prediction units.",
+      "source": "final_evaluation_summary.json"
+    },
+    {
+      "title": "Manual review cases",
+      "description": "1 of 441 held-out prediction units.",
+      "source": "final_evaluation_summary.json"
+    },
+    {
+      "title": "Error detection sensitivity",
+      "description": "No observed image errors; sensitivity cannot be estimated.",
+      "source": "Notebook 07 verification analysis"
+    }
+  ],
+  "xray": {
+    "comparison_note": "Notebook 07 evaluates both classifiers on the same prediction units, including missing metadata.",
+    "image": {
+      "cohort": "Held-out XRAY prediction units",
+      "source": "final_evaluation_summary.json; xray_image_confusion_matrix.csv",
+      "metrics": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "balanced_accuracy": 1.0,
+        "support": 359
+      },
+      "per_class": [
+        {
+          "label": "chest",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 77
+        },
+        {
+          "label": "knee",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 148
+        },
+        {
+          "label": "wrist",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 134
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "chest",
+          "knee",
+          "wrist"
+        ],
+        "counts": [
+          [
+            77,
+            0,
+            0
+          ],
+          [
+            0,
+            148,
+            0
+          ],
+          [
+            0,
+            0,
+            134
+          ]
+        ]
+      },
+      "calibration_before": {
+        "ece": 0.0014992232,
+        "brier": 0.0001862413,
+        "bins": [
+          {
+            "confidence": 0.8330894708633423,
+            "accuracy": 1.0,
+            "support": 1
+          },
+          {
+            "confidence": 0.9989628195762634,
+            "accuracy": 1.0,
+            "support": 358
+          }
+        ],
+        "method": "Regularised temperature scaling fitted on validation data; metrics evaluated on held-out test"
+      },
+      "calibration_after": {
+        "ece": 0.0013593777,
+        "brier": 0.0001724233,
+        "bins": [
+          {
+            "confidence": 0.838269829750061,
+            "accuracy": 1.0,
+            "support": 1
+          },
+          {
+            "confidence": 0.9990885853767395,
+            "accuracy": 1.0,
+            "support": 358
+          }
+        ],
+        "method": "Regularised temperature scaling fitted on validation data; metrics evaluated on held-out test"
+      }
+    },
+    "metadata": {
+      "cohort": "Held-out XRAY prediction units",
+      "source": "final_evaluation_summary.json; xray_metadata_confusion_matrix.csv",
+      "metrics": {
+        "accuracy": 0.9944289693593314,
+        "macro_f1": 0.9931448992852502,
+        "macro_precision": 0.9950980392156863,
+        "macro_recall": 0.9913419913419913,
+        "balanced_accuracy": 0.9913419913419913,
+        "support": 359
+      },
+      "per_class": [
+        {
+          "label": "chest",
+          "precision": 1.0,
+          "recall": 0.974025974025974,
+          "f1": 0.9868421052631579,
+          "support": 77
+        },
+        {
+          "label": "knee",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 148
+        },
+        {
+          "label": "wrist",
+          "precision": 0.9852941176470589,
+          "recall": 1.0,
+          "f1": 0.9925925925925926,
+          "support": 134
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "chest",
+          "knee",
+          "wrist"
+        ],
+        "counts": [
+          [
+            75,
+            0,
+            2
+          ],
+          [
+            0,
+            148,
+            0
+          ],
+          [
+            0,
+            0,
+            134
+          ]
+        ]
+      },
+      "calibration_before": {
+        "ece": 0.0931607232,
+        "brier": 0.0318739972,
+        "bins": [
+          {
+            "confidence": 0.5852613735207629,
+            "accuracy": 1.0,
+            "support": 3
+          },
+          {
+            "confidence": 0.6559429856890606,
+            "accuracy": 1.0,
+            "support": 3
+          },
+          {
+            "confidence": 0.7616924409306564,
+            "accuracy": 0.8333333333333334,
+            "support": 12
+          },
+          {
+            "confidence": 0.8801739611261679,
+            "accuracy": 1.0,
+            "support": 205
+          },
+          {
+            "confidence": 0.9577626173081479,
+            "accuracy": 1.0,
+            "support": 136
+          }
+        ],
+        "method": "Regularised temperature scaling fitted on validation data; metrics evaluated on held-out test"
+      },
+      "calibration_after": {
+        "ece": 0.0475990679,
+        "brier": 0.0179059114,
+        "bins": [
+          {
+            "confidence": 0.6362462869125114,
+            "accuracy": 1.0,
+            "support": 4
+          },
+          {
+            "confidence": 0.7583539708932153,
+            "accuracy": 1.0,
+            "support": 4
+          },
+          {
+            "confidence": 0.864410632073796,
+            "accuracy": 0.9166666666666666,
+            "support": 24
+          },
+          {
+            "confidence": 0.9589837260136592,
+            "accuracy": 1.0,
+            "support": 327
+          }
+        ],
+        "method": "Regularised temperature scaling fitted on validation data; metrics evaluated on held-out test"
+      }
+    }
+  },
+  "ct": {
+    "comparison_note": "Notebook 07 evaluates both classifiers on the same prediction units, including missing metadata.",
+    "image": {
+      "cohort": "Held-out CT prediction units",
+      "source": "final_evaluation_summary.json; ct_image_confusion_matrix.csv",
+      "metrics": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "balanced_accuracy": 1.0,
+        "support": 28
+      },
+      "per_class": [
+        {
+          "label": "abdomen",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        {
+          "label": "abdomen_pelvis",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        {
+          "label": "brain",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        {
+          "label": "thorax",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "abdomen",
+          "abdomen_pelvis",
+          "brain",
+          "thorax"
+        ],
+        "counts": [
+          [
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6
+          ]
+        ]
+      },
+      "calibration_before": {
+        "ece": 0.0118636489,
+        "brier": 0.0004214116,
+        "bins": [
+          {
+            "confidence": 0.988136351108551,
+            "accuracy": 1.0,
+            "support": 28
+          }
+        ],
+        "method": "Regularised temperature scaling fitted on validation data; metrics evaluated on held-out test"
+      },
+      "calibration_after": {
+        "ece": 0.0049189329,
+        "brier": 8.92468e-05,
+        "bins": [
+          {
+            "confidence": 0.9950810670852661,
+            "accuracy": 1.0,
+            "support": 28
+          }
+        ],
+        "method": "Regularised temperature scaling fitted on validation data; metrics evaluated on held-out test"
+      }
+    },
+    "metadata": {
+      "cohort": "Held-out CT prediction units",
+      "source": "final_evaluation_summary.json; ct_metadata_confusion_matrix.csv",
+      "metrics": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "balanced_accuracy": 1.0,
+        "support": 28
+      },
+      "per_class": [
+        {
+          "label": "abdomen",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        {
+          "label": "abdomen_pelvis",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        {
+          "label": "brain",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        {
+          "label": "thorax",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "abdomen",
+          "abdomen_pelvis",
+          "brain",
+          "thorax"
+        ],
+        "counts": [
+          [
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6
+          ]
+        ]
+      },
+      "calibration_before": {
+        "ece": 0.2188607869,
+        "brier": 0.0923017863,
+        "bins": [
+          {
+            "confidence": 0.4751024179959381,
+            "accuracy": 1.0,
+            "support": 1
+          },
+          {
+            "confidence": 0.596215735549722,
+            "accuracy": 1.0,
+            "support": 1
+          },
+          {
+            "confidence": 0.638598535017572,
+            "accuracy": 1.0,
+            "support": 4
+          },
+          {
+            "confidence": 0.757865493805102,
+            "accuracy": 1.0,
+            "support": 10
+          },
+          {
+            "confidence": 0.8658430993842412,
+            "accuracy": 1.0,
+            "support": 7
+          },
+          {
+            "confidence": 0.921325807925966,
+            "accuracy": 1.0,
+            "support": 5
+          }
+        ],
+        "method": "Regularised temperature scaling fitted on validation data; metrics evaluated on held-out test"
+      },
+      "calibration_after": {
+        "ece": 0.1372902881,
+        "brier": 0.0492544822,
+        "bins": [
+          {
+            "confidence": 0.5196687162588597,
+            "accuracy": 1.0,
+            "support": 1
+          },
+          {
+            "confidence": 0.6934920570126059,
+            "accuracy": 1.0,
+            "support": 1
+          },
+          {
+            "confidence": 0.7324661238719892,
+            "accuracy": 1.0,
+            "support": 4
+          },
+          {
+            "confidence": 0.8563888473801654,
+            "accuracy": 1.0,
+            "support": 10
+          },
+          {
+            "confidence": 0.9540798493027904,
+            "accuracy": 1.0,
+            "support": 12
+          }
+        ],
+        "method": "Regularised temperature scaling fitted on validation data; metrics evaluated on held-out test"
+      }
+    }
+  },
+  "mri": {
+    "comparison_note": "Notebook 07 evaluates both classifiers on the same prediction units, including missing metadata.",
+    "image": {
+      "cohort": "Held-out MRI prediction units",
+      "source": "final_evaluation_summary.json; mri_image_confusion_matrix.csv",
+      "metrics": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "balanced_accuracy": 1.0,
+        "support": 54
+      },
+      "per_class": [
+        {
+          "label": "brain",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        },
+        {
+          "label": "lumbar_spine",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 30
+        },
+        {
+          "label": "pelvis",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "brain",
+          "lumbar_spine",
+          "pelvis"
+        ],
+        "counts": [
+          [
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            30,
+            0
+          ],
+          [
+            0,
+            0,
+            12
+          ]
+        ]
+      },
+      "calibration_before": {
+        "ece": 0.0032505989,
+        "brier": 8.27871e-05,
+        "bins": [
+          {
+            "confidence": 0.9967494010925293,
+            "accuracy": 1.0,
+            "support": 54
+          }
+        ],
+        "method": "Regularised temperature scaling fitted on validation data; metrics evaluated on held-out test"
+      },
+      "calibration_after": {
+        "ece": 0.0024573803,
+        "brier": 5.59872e-05,
+        "bins": [
+          {
+            "confidence": 0.9975426197052002,
+            "accuracy": 1.0,
+            "support": 54
+          }
+        ],
+        "method": "Regularised temperature scaling fitted on validation data; metrics evaluated on held-out test"
+      }
+    },
+    "metadata": {
+      "cohort": "Held-out MRI prediction units",
+      "source": "final_evaluation_summary.json; mri_metadata_confusion_matrix.csv",
+      "metrics": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "balanced_accuracy": 1.0,
+        "support": 54
+      },
+      "per_class": [
+        {
+          "label": "brain",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        },
+        {
+          "label": "lumbar_spine",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 30
+        },
+        {
+          "label": "pelvis",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "brain",
+          "lumbar_spine",
+          "pelvis"
+        ],
+        "counts": [
+          [
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            30,
+            0
+          ],
+          [
+            0,
+            0,
+            12
+          ]
+        ]
+      },
+      "calibration_before": {
+        "ece": 0.0923565149,
+        "brier": 0.0181144981,
+        "bins": [
+          {
+            "confidence": 0.6776034912673692,
+            "accuracy": 1.0,
+            "support": 2
+          },
+          {
+            "confidence": 0.8813388669957367,
+            "accuracy": 1.0,
+            "support": 15
+          },
+          {
+            "confidence": 0.9307421136554491,
+            "accuracy": 1.0,
+            "support": 37
+          }
+        ],
+        "method": "Regularised temperature scaling fitted on validation data; metrics evaluated on held-out test"
+      },
+      "calibration_after": {
+        "ece": 0.0412946383,
+        "brier": 0.0059569914,
+        "bins": [
+          {
+            "confidence": 0.7590111489635136,
+            "accuracy": 1.0,
+            "support": 2
+          },
+          {
+            "confidence": 0.9663859083748115,
+            "accuracy": 1.0,
+            "support": 52
+          }
+        ],
+        "method": "Regularised temperature scaling fitted on validation data; metrics evaluated on held-out test"
+      }
+    }
+  },
+  "overall": {
+    "comparison_note": "Derived pooled modality-qualified classification results; not a modality detection benchmark.",
+    "image": {
+      "cohort": "Pooled held-out prediction units; modality-qualified classes (X-ray images, CT/MRI units)",
+      "source": "Derived from six modality confusion matrices (block-diagonal by known modality)",
+      "metrics": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "balanced_accuracy": 1.0,
+        "support": 441
+      },
+      "per_class": [
+        {
+          "label": "xray_chest",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 77
+        },
+        {
+          "label": "xray_knee",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 148
+        },
+        {
+          "label": "xray_wrist",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 134
+        },
+        {
+          "label": "ct_abdomen",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        {
+          "label": "ct_abdomen_pelvis",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        {
+          "label": "ct_brain",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        {
+          "label": "ct_thorax",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        {
+          "label": "mri_brain",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        },
+        {
+          "label": "mri_lumbar_spine",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 30
+        },
+        {
+          "label": "mri_pelvis",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "xray_chest",
+          "xray_knee",
+          "xray_wrist",
+          "ct_abdomen",
+          "ct_abdomen_pelvis",
+          "ct_brain",
+          "ct_thorax",
+          "mri_brain",
+          "mri_lumbar_spine",
+          "mri_pelvis"
+        ],
+        "counts": [
+          [
+            77,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            148,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            134,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            30,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ]
+      },
+      "calibration_before": null,
+      "calibration_after": null
+    },
+    "metadata": {
+      "cohort": "Pooled held-out prediction units; modality-qualified classes (X-ray images, CT/MRI units)",
+      "source": "Derived from six modality confusion matrices (block-diagonal by known modality)",
+      "metrics": {
+        "accuracy": 0.9954648526077098,
+        "macro_f1": 0.9979434697855751,
+        "macro_precision": 0.9985294117647058,
+        "macro_recall": 0.9974025974025974,
+        "balanced_accuracy": 0.9974025974025974,
+        "support": 441
+      },
+      "per_class": [
+        {
+          "label": "xray_chest",
+          "precision": 1.0,
+          "recall": 0.974025974025974,
+          "f1": 0.9868421052631579,
+          "support": 77
+        },
+        {
+          "label": "xray_knee",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 148
+        },
+        {
+          "label": "xray_wrist",
+          "precision": 0.9852941176470589,
+          "recall": 1.0,
+          "f1": 0.9925925925925926,
+          "support": 134
+        },
+        {
+          "label": "ct_abdomen",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        {
+          "label": "ct_abdomen_pelvis",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        {
+          "label": "ct_brain",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        {
+          "label": "ct_thorax",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        {
+          "label": "mri_brain",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        },
+        {
+          "label": "mri_lumbar_spine",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 30
+        },
+        {
+          "label": "mri_pelvis",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 12
+        }
+      ],
+      "confusion_matrix": {
+        "labels": [
+          "xray_chest",
+          "xray_knee",
+          "xray_wrist",
+          "ct_abdomen",
+          "ct_abdomen_pelvis",
+          "ct_brain",
+          "ct_thorax",
+          "mri_brain",
+          "mri_lumbar_spine",
+          "mri_pelvis"
+        ],
+        "counts": [
+          [
+            75,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            148,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            134,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            30,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12
+          ]
+        ]
+      },
+      "calibration_before": null,
+      "calibration_after": null
+    }
+  }
+}
