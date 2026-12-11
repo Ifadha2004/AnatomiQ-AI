@@ -1,0 +1,49 @@
+
+name: anatomiq-ai
+
+services:
+  backend:
+    image: anatomiq-ai-backend:1.0.0
+
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    environment:
+      ANATOMIQ_DEVICE: cpu
+      ANATOMIQ_MODEL_DIR: /app/models/final
+      ANATOMIQ_ALLOWED_ORIGINS: "http://localhost:3000,http://127.0.0.1:3000"
+
+    restart: unless-stopped
+
+    networks:
+      - anatomiq-network
+
+  frontend:
+    image: anatomiq-ai-frontend:1.0.0
+
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+      args:
+        NEXT_PUBLIC_API_URL: "http://127.0.0.1:8000"
+
+    ports:
+      - "127.0.0.1:3000:3000"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+    networks:
+      - anatomiq-network
+
+networks:
+  anatomiq-network:
+    driver: bridge

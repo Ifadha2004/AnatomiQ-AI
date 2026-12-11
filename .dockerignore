@@ -1,0 +1,37 @@
+
+# Exclude everything by default
+**
+
+# Backend application
+!backend/
+!backend/app/
+!backend/app/**
+!backend/requirements.txt
+!backend/requirements-docker.txt
+!backend/Dockerfile
+
+# Verified deployment model bundle
+!models/
+!models/final/
+!models/final/artifact_manifest.csv
+!models/final/calibration_configuration.json
+!models/final/model_configuration.json
+!models/final/review_policy.json
+!models/final/resnet18_backbone.pth
+!models/final/image_ct.joblib
+!models/final/image_mri.joblib
+!models/final/image_xray.joblib
+!models/final/metadata_ct.joblib
+!models/final/metadata_mri.joblib
+!models/final/metadata_xray.joblib
+
+# Exclude cached files and secrets
+**/__pycache__/
+**/*.pyc
+**/.DS_Store
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/credentials.json
+**/secrets.json
