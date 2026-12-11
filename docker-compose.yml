@@ -3,7 +3,7 @@ name: anatomiq-ai
 
 services:
   backend:
-    image: anatomiq-ai-backend:1.0.0
+    image: ifadhaimran/anatomiq-ai-backend:1.0.0
 
     build:
       context: .
@@ -23,7 +23,7 @@ services:
       - anatomiq-network
 
   frontend:
-    image: anatomiq-ai-frontend:1.0.0
+    image: ifadhaimran/anatomiq-ai-frontend:1.0.0
 
     build:
       context: ./frontend
