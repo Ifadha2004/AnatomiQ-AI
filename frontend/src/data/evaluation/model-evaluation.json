@@ -1,0 +1,11 @@
+{
+  "model_version": null,
+  "evaluation_split": null,
+  "source": null,
+  "overall": {"image": null, "metadata": null, "comparison_note": null},
+  "xray": {"image": null, "metadata": null, "comparison_note": null},
+  "ct": {"image": null, "metadata": null, "comparison_note": null},
+  "mri": {"image": null, "metadata": null, "comparison_note": null},
+  "dataset": null,
+  "failure_analysis": []
+}

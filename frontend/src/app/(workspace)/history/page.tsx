@@ -1,10 +1,9 @@
-import PagePlaceholder from "@/components/shared/PagePlaceholder";
-
-export default function HistoryPage() {
-    return (
-        <PagePlaceholder
-            title="Examination History"
-            description="Review previously completed anatomical recognition examinations."
-        />
-    );
+"use client";
+import Link from "next/link";
+import { useExaminationStore } from "@/stores/examination.store";
+import { formatAnatomy, formatPercentage } from "@/lib/formatters";
+import { buttonVariants } from "@/components/ui/button";
+export default function HistoryPage(){
+ const records=useExaminationStore(s=>s.records);
+ return <div className="space-y-6"><header className="flex flex-wrap items-end justify-between gap-4"><div><h1 className="text-[32px] font-semibold tracking-tight">Examination History</h1><p className="mt-2 text-sm text-muted-foreground">Current session · up to 10 examinations · cleared on refresh</p></div><Link href="/examination" className={buttonVariants()}>New examination</Link></header><section className="overflow-x-auto rounded-xl border border-border bg-card">{records.length?<table className="w-full text-left text-sm"><thead className="border-b border-border text-muted-foreground"><tr>{["Examination","Modality","Prediction","Confidence","Review status",""].map((h,i)=><th key={i} scope="col" className="p-4 font-medium">{h||"Action"}</th>)}</tr></thead><tbody>{records.map(({id,createdAt,result:r})=><tr key={id} className="border-b border-border last:border-0"><td className="p-4"><p className="font-mono">{id.slice(0,8)}</p><p className="text-xs text-muted-foreground">{new Date(createdAt).toLocaleString()}</p></td><td className="p-4">{r.modality.toUpperCase()}</td><td className="p-4">{formatAnatomy(r.prediction)}</td><td className="p-4 font-mono">{r.confidence>=0&&r.confidence<=1?formatPercentage(r.confidence):"—"}</td><td className="p-4">{r.review_status.replaceAll("_"," ")}</td><td className="p-4"><Link className="text-primary underline-offset-4 hover:underline" href={`/examination/${id}`}>View</Link></td></tr>)}</tbody></table>:<p className="p-10 text-center text-sm text-muted-foreground">No completed examinations in this session.</p>}</section></div>;
 }

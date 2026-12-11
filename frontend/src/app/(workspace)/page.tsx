@@ -8,7 +8,6 @@ import {
   BrainCircuit,
   ChartNoAxesCombined,
   Layers,
-  ClipboardList,
   ShieldCheck,
   Cpu,
   AlertTriangle,
@@ -20,12 +19,20 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import MetricCard from "@/components/dashboard/MetricCard";
 import ModalityCard from "@/components/dashboard/ModalityCard";
 
+import { loadEvaluation } from "@/lib/evaluation/loader";
+
 import { useModelInfo } from "@/hooks/useModelInfo";
 import { useHealth } from "@/hooks/useHealth";
 
 import { MODALITIES } from "@/config/modalities";
 import { formatPercentage } from "@/lib/formatters";
 import { cn } from "@/lib/utils";
+
+import SessionExaminations from "@/components/dashboard/SessionExaminations";
+
+import { useExaminationStore } from "@/stores/examination.store";
+
+const evaluationResult = loadEvaluation();
 
 export default function OverviewPage() {
   const {
@@ -34,6 +41,18 @@ export default function OverviewPage() {
     isError,
     refetch,
   } = useModelInfo();
+
+  const evaluation = evaluationResult.success
+    ? evaluationResult.data
+    : null;
+
+  const evaluationVersionMatches =
+    Boolean(evaluation?.model_version) &&
+    evaluation?.model_version === modelInfo?.version;
+
+  const macroF1 = evaluationVersionMatches
+    ? evaluation?.overall.image?.metrics.macro_f1 ?? null
+    : null;
 
   const { data: health } = useHealth();
 
@@ -53,6 +72,10 @@ export default function OverviewPage() {
     : null;
 
   const policy = modelInfo?.review_policy;
+
+  const examinationCount = useExaminationStore(
+    (state) => state.records.length,
+  );
 
   return (
     <div className="space-y-8">
@@ -149,15 +172,23 @@ export default function OverviewPage() {
 
         <MetricCard
           title="Macro F1-score"
-          value="—"
-          description="Awaiting evaluation artefacts"
+          value={
+            macroF1 !== null
+              ? formatPercentage(macroF1)
+              : "—"
+          }
+          description={
+            macroF1 !== null
+              ? "Held-out test · Image classifier"
+              : "Awaiting matching evaluation data"
+          }
           icon={ChartNoAxesCombined}
         />
 
         <MetricCard
           title="Examinations"
-          value="00"
-          description="Current session · History pending"
+          value={String(examinationCount).padStart(2, "0")}
+          description="Retained in current session"
           icon={Layers}
         />
       </section>
@@ -340,40 +371,7 @@ export default function OverviewPage() {
       </section>
 
       {/* Recent examinations */}
-      <section className="rounded-xl border border-border bg-card">
-        <div className="border-b border-border p-5">
-          <h2 className="font-semibold">
-            Recent Examinations
-          </h2>
-
-          <p className="mt-1 text-sm text-muted-foreground">
-            Your recent anatomical recognition results.
-          </p>
-        </div>
-
-        <div className="flex flex-col items-center px-6 py-12 text-center">
-          <ClipboardList className="mb-4 size-10 text-muted-foreground" />
-
-          <h3 className="font-medium">
-            No examinations yet
-          </h3>
-
-          <p className="mt-2 text-sm text-muted-foreground">
-            Start a new examination to analyse medical images.
-          </p>
-
-          <Link
-            href="/examination"
-            className={cn(
-              buttonVariants({ variant: "outline" }),
-              "mt-5 h-10 gap-2 px-4",
-            )}
-          >
-            <ScanLine className="size-4" />
-            <span>Start Examination</span>
-          </Link>
-        </div>
-      </section>
+      <SessionExaminations />
 
       {/* Research disclaimer */}
       <footer className="border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">

@@ -1,10 +1,5 @@
-import PagePlaceholder from "@/components/shared/PagePlaceholder";
+import PerformanceWorkspace from "@/components/performance/PerformanceWorkspace";
 
 export default function PerformancePage() {
-    return (
-        <PagePlaceholder
-            title="Model Performance"
-            description="Explore evaluation metrics, classification performance and model calibration."
-        />
-    );
+  return <PerformanceWorkspace />;
 }
