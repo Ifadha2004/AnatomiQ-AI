@@ -1,10 +1,6 @@
-import PagePlaceholder from "@/components/shared/PagePlaceholder";
+import { Suspense } from "react";
+import ExaminationWorkspace from "@/components/examination/ExaminationWorkspace";
 
 export default function ExaminationPage() {
-    return (
-        <PagePlaceholder
-            title="New Examination"
-            description="Upload and configure medical images for AI-powered anatomical recognition."
-        />
-    );
+  return <Suspense fallback={<div className="min-h-96 animate-pulse rounded-xl border border-border bg-card motion-reduce:animate-none" aria-label="Loading examination workspace" aria-busy="true" />}><ExaminationWorkspace /></Suspense>;
 }
